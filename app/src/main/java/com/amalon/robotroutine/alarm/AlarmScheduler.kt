@@ -24,8 +24,10 @@ object AlarmScheduler {
     const val EXTRA_CATEGORY = "block_category"
 
     fun scheduleNext(context: Context): Boolean {
-        val profile = ScheduleRepository.activeProfile(context) ?: return false
-        val next = nextBlock(profile.blocks, ZonedDateTime.now()) ?: return false
+        val profile = ScheduleRepository.activeProfile(context)
+            ?: return cancel(context, ACTION_BLOCK)
+        val next = nextBlock(profile.blocks, ZonedDateTime.now())
+            ?: return cancel(context, ACTION_BLOCK)
         schedule(context, next.at.toInstant().toEpochMilli(), ACTION_BLOCK, next.block)
         return !canScheduleExact(context)
     }
@@ -64,7 +66,7 @@ object AlarmScheduler {
 
     private fun schedule(context: Context, triggerAtMillis: Long, action: String, block: RoutineBlock) {
         val alarmManager = context.getSystemService(AlarmManager::class.java)
-        val requestCode = (action + block.id).hashCode()
+        val requestCode = action.hashCode()
         val receiverIntent = Intent(context, AlarmReceiver::class.java)
             .setAction(action)
             .putExtra(EXTRA_BLOCK_ID, block.id)
@@ -87,7 +89,7 @@ object AlarmScheduler {
             },
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && alarmManager.canScheduleExactAlarms()) {
+        if (canScheduleExact(context)) {
             alarmManager.setAlarmClock(AlarmManager.AlarmClockInfo(triggerAtMillis, showIntent), fireIntent)
         } else {
             alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, fireIntent)
@@ -97,6 +99,18 @@ object AlarmScheduler {
     private fun canScheduleExact(context: Context): Boolean {
         val manager = context.getSystemService(AlarmManager::class.java)
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.S || manager.canScheduleExactAlarms()
+    }
+
+    private fun cancel(context: Context, action: String): Boolean {
+        val pendingIntent = PendingIntent.getBroadcast(
+            context,
+            action.hashCode(),
+            Intent(context, AlarmReceiver::class.java).setAction(action),
+            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
+        ) ?: return false
+        context.getSystemService(AlarmManager::class.java).cancel(pendingIntent)
+        pendingIntent.cancel()
+        return false
     }
 
     data class ScheduledBlock(val block: RoutineBlock, val at: ZonedDateTime)
