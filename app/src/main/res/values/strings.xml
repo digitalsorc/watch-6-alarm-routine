@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Robot Rutin</string>
+    <string name="alarm_channel_name">Rutinriasztások</string>
+    <string name="alarm_notification_title">Robot Rutin</string>
+    <string name="alarm_notification_text">Ideje végrehajtani a következő lépést.</string>
+</resources>
