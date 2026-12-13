@@ -7,6 +7,8 @@ import java.net.URL
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 object ScheduleRepository {
@@ -94,6 +96,14 @@ object ScheduleRepository {
         val key = KEY_COMPLETED + date
         val updated = preferences.getStringSet(key, emptySet()).orEmpty().toMutableSet()
         updated.add(blockId)
+        preferences.edit().putStringSet(key, updated).apply()
+    }
+
+    fun toggleCompleted(context: Context, blockId: String, date: LocalDate = LocalDate.now()) {
+        val preferences = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+        val key = KEY_COMPLETED + date
+        val updated = preferences.getStringSet(key, emptySet()).orEmpty().toMutableSet()
+        if (!updated.add(blockId)) updated.remove(blockId)
         preferences.edit().putStringSet(key, updated).apply()
     }
 

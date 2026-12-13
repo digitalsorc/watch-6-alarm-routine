@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0f12">
+  <title>Robot Rutin — menetrendszerkesztő</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Robot Rutin kezdőlap"><span class="brand-mark">◷</span> ROBOT RUTIN</a>
+      <div class="toolbar">
+        <button id="import-open" class="button button-muted">JSON import</button>
+        <button id="github-settings" class="button button-muted">GitHub Push beállítások</button>
+        <button id="copy-json" class="button button-muted">JSON másolás</button>
+        <button id="download-json" class="button button-primary">JSON letöltés</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">GALAXY WATCH 6 · NAPI TERVEZŐ</p>
+      <h1>A rutinod. <span>Óraműpontosan.</span></h1>
+      <p>Állítsd össze a napodat, majd küldd a menetrendet közvetlenül az órádra.</p>
+    </section>
+
+    <section class="profile-bar panel">
+      <label for="profile-select">Aktív profil</label>
+      <select id="profile-select"></select>
+      <button id="profile-add" class="button button-muted">+ Új profil</button>
+      <button id="profile-rename" class="button button-muted">Átnevezés</button>
+      <button id="profile-delete" class="button button-danger">Profil törlése</button>
+    </section>
+
+    <section class="overview-grid" aria-label="Napi összesítés">
+      <article class="panel summary-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">ÁTTEKINTÉS</p><h2 id="active-profile-name">Menetrend</h2></div>
+          <button id="block-add" class="button button-primary">+ Új blokk</button>
+        </div>
+        <div id="stats" class="stats"></div>
+        <div class="timeline-heading"><span>24 órás idővonal</span><span>00:00 — 24:00</span></div>
+        <div id="timeline" class="timeline" role="img" aria-label="A napi rutin idővonala"></div>
+        <div class="timeline-scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+      </article>
+      <article class="panel tip-panel">
+        <p class="eyebrow">ENERGIASZINTEK</p>
+        <h2>Válaszd a megfelelő ritmust.</h2>
+        <div class="legend"><span class="dot dot-peak"></span> Csúcsfókusz <span id="hours-peak">0 óra</span></div>
+        <div class="legend"><span class="dot dot-dictation"></span> Diktálás <span id="hours-dictation">0 óra</span></div>
+        <div class="legend"><span class="dot dot-low_energy"></span> Alacsony energia <span id="hours-low_energy">0 óra</span></div>
+        <div class="legend"><span class="dot dot-routine"></span> Rutin <span id="hours-routine">0 óra</span></div>
+      </article>
+    </section>
+
+    <section class="blocks-section">
+      <div class="section-heading"><div><p class="eyebrow">IDŐREND</p><h2>Napi blokkok</h2></div><span id="block-count" class="muted"></span></div>
+      <div id="blocks" class="blocks"></div>
+    </section>
+    <footer><span>Robot Rutin</span><span>Az adataid a böngésződben maradnak.</span></footer>
+  </main>
+
+  <dialog id="import-dialog" class="modal">
+    <form method="dialog" class="modal-close"><button aria-label="Bezárás">×</button></form>
+    <p class="eyebrow">MENETREND BETÖLTÉSE</p><h2>JSON import</h2>
+    <label class="file-picker">Fájl kiválasztása<input id="import-file" type="file" accept="application/json,.json"></label>
+    <label for="import-text">Vagy illeszd be a JSON-t</label>
+    <textarea id="import-text" rows="9" placeholder="{ &quot;version&quot;: 1, ... }"></textarea>
+    <div class="modal-actions"><button id="import-cancel" class="button button-muted">Mégse</button><button id="import-confirm" class="button button-primary">Importálás</button></div>
+    <p id="import-error" class="error" role="alert"></p>
+  </dialog>
+
+  <dialog id="github-dialog" class="modal">
+    <form method="dialog" class="modal-close"><button aria-label="Bezárás">×</button></form>
+    <p class="eyebrow">KÖZVETLEN PUBLIKÁLÁS</p><h2>GitHub Push beállítások</h2>
+    <p class="modal-description">A hozzáférési token kizárólag ezen a böngészőn, a localStorage-ban tárolódik.</p>
+    <form id="github-settings-form">
+      <label>Repository (owner/repo)<input id="github-repo" autocomplete="off" placeholder="felhasznalo/menetrend"></label>
+      <label>Branch<input id="github-branch" autocomplete="off" value="main"></label>
+      <label>Fájl útvonala<input id="github-path" autocomplete="off" value="web/schedule.json"></label>
+      <label>Fine-grained GitHub PAT<input id="github-token" type="password" autocomplete="new-password" placeholder="github_pat_…"></label>
+      <div class="modal-actions"><button id="github-cancel" type="button" class="button button-muted">Mégse</button><button id="github-save" type="button" class="button button-muted">Beállítások mentése</button><button id="github-push" type="button" class="button button-primary">Mentés GitHubra</button></div>
+    </form>
+    <p id="github-status" class="status" role="status"></p>
+  </dialog>
+</body>
+</html>

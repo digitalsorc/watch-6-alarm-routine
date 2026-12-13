@@ -11,6 +11,7 @@ import com.amalon.robotroutine.ui.AlarmActivity
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
 
 object AlarmScheduler {
     const val ACTION_BLOCK = "com.amalon.robotroutine.ACTION_BLOCK"
@@ -34,10 +35,9 @@ object AlarmScheduler {
     }
 
     fun scheduleTest(context: Context) {
-        val sample = ScheduleRepository.activeProfile(context)?.blocks?.firstOrNull()
-        val block = sample ?: RoutineBlock(
+        val block = RoutineBlock(
             id = "test",
-            time = LocalTime.now().toString(),
+            time = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm")),
             durationMinutes = 1,
             title = "TESZT RIASZTÁS",
             instruction = "Ellenőrizd a riasztást.",
