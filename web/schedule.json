@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "activeProfileId": "atallas",
+  "profiles": [
+    {
+      "id": "atallas",
+      "name": "Átállás — Alvásritmus",
+      "blocks": [
+        {"id":"keles-feny-viz","time":"06:00","durationMinutes":15,"title":"KELÉS + FÉNY + VÍZ","instruction":"Lámpa fel, nagy pohár víz, azonnal ki az ágyból.","category":"routine"},
+        {"id":"reggeli-inditas","time":"06:15","durationMinutes":30,"title":"REGGELI INDÍTÁS","instruction":"Átmozgatás, készülődés, nulla görgetés.","category":"routine"},
+        {"id":"esti-lezaras","time":"19:30","durationMinutes":30,"title":"ESTI LEZÁRÁS","instruction":"Képernyők le, másnapi 3 feladat papírra.","category":"routine"},
+        {"id":"alvas-elokeszites","time":"20:30","durationMinutes":30,"title":"ALVÁS ELŐKÉSZÍTÉS","instruction":"Sötétítés, lefekvés 21:00 előtt.","category":"routine"}
+      ]
+    },
+    {
+      "id": "munkanap",
+      "name": "Munkanap 4+3",
+      "blocks": [
+        {"id":"keles-feny-viz","time":"06:00","durationMinutes":15,"title":"KELÉS + FÉNY + VÍZ","instruction":"Lámpa fel, víz, indul a nap.","category":"routine"},
+        {"id":"diktalos-1","time":"09:30","durationMinutes":20,"title":"DIKTÁLÓS BLOKK #1","instruction":"Meló közbeni hangjegyzet: szöveg vagy kampányötlet.","category":"dictation"},
+        {"id":"diktalos-2","time":"12:30","durationMinutes":20,"title":"DIKTÁLÓS BLOKK #2","instruction":"Hangjegyzet: ügyfélválasz vagy poszt vázlat.","category":"dictation"},
+        {"id":"gyors-admin","time":"15:30","durationMinutes":45,"title":"GYORS ADMIN / KÖNNYŰ","instruction":"Mechanikus feladatok, e-mail, rendrakás.","category":"low_energy"},
+        {"id":"esti-naplo-terv","time":"20:00","durationMinutes":30,"title":"ESTI NAPLÓ + TERV","instruction":"Papírra a holnapi 3 fő feladat.","category":"routine"},
+        {"id":"villanyoltas","time":"20:45","durationMinutes":15,"title":"VILLANYOLTÁS","instruction":"Lefekvés, fix 6:00-s ébredéshez.","category":"routine"}
+      ]
+    },
+    {
+      "id": "sprint",
+      "name": "3 Hetes Sprint — 8 óra",
+      "blocks": [
+        {"id":"keles-feny-viz","time":"06:00","durationMinutes":30,"title":"KELÉS + FÉNY + VÍZ","instruction":"Lámpa fel, víz, gép indítás.","category":"routine"},
+        {"id":"csucsfokusz-1","time":"06:30","durationMinutes":150,"title":"CSÚCSFÓKUSZ #1","instruction":"Legfontosabb pénztermelő feladat. Nulla elterelés.","category":"peak"},
+        {"id":"szunet-mozgas","time":"09:00","durationMinutes":15,"title":"SZÜNET + MOZGÁS","instruction":"Állj fel, igyál, nézz messzire.","category":"routine"},
+        {"id":"csucsfokusz-2","time":"09:15","durationMinutes":120,"title":"CSÚCSFÓKUSZ #2","instruction":"Második mély blokk: fejlesztés vagy ügyfélszerzés.","category":"peak"},
+        {"id":"diktalas-tartalom","time":"11:15","durationMinutes":30,"title":"DIKTÁLÁS / TARTALOM","instruction":"Hangon lediktálni a szövegeket, videó vázlatokat.","category":"dictation"},
+        {"id":"ebed-piheno","time":"11:45","durationMinutes":45,"title":"EBÉD / PIHENŐ","instruction":"Gép elől el, szellemi reset.","category":"routine"},
+        {"id":"alacsony-energia","time":"12:30","durationMinutes":120,"title":"ALACSONY ENERGIA","instruction":"Mechanikus kattintgatás, admin, reszelgetés.","category":"low_energy"},
+        {"id":"munka-vege","time":"14:30","durationMinutes":15,"title":"MUNKA VÉGE — LEZÁRÁS","instruction":"8 óra megvan. Munka lezárva, szabad a délután.","category":"routine"},
+        {"id":"holnapi-3-feladat","time":"20:00","durationMinutes":30,"title":"HOLNAPI 3 FELADAT","instruction":"Írd fel a 6:30-as rajtot, hogy ne reggel dönts.","category":"routine"},
+        {"id":"alvas","time":"20:45","durationMinutes":15,"title":"ALVÁS","instruction":"Fekvés. Holnap 06:00.","category":"routine"}
+      ]
+    }
+  ]
+}
